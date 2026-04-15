@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:14
+    container_name: postgres
+    command: postgres -c wal_level=logical
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: cdc_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./init-db:/docker-entrypoint-initdb.d
+    healthcheck:
+        test: ["CMD-SHELL", "pg_isready -U user -d cdc_db"]
+        interval: 5s
+        retries: 5
+
+  meilisearch:
+    image: getmeili/meilisearch
+    container_name: meili
+    ports:
+      - "7700:7700"
+    environment:
+      MEILI_NO_ANALYTICS: "true"
+
+  cdc-consumer:
+    build: ./cdc-consumer
+    depends_on:
+        - postgres
+        - meilisearch
+
+  api:
+    build: ./api
+    ports:
+      - "8000:8000"

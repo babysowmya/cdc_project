@@ -1,0 +1,70 @@
+# ----------------------
+# Python (cdc-consumer)
+# ----------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+*.sqlite3
+.env
+
+# ----------------------
+# Node.js (api)
+# ----------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ----------------------
+# Docker
+# ----------------------
+*.pid
+*.seed
+*.pid.lock
+docker-compose.override.yml
+
+# ----------------------
+# OS files
+# ----------------------
+.DS_Store
+Thumbs.db
+
+# ----------------------
+# IDE / Editor files
+# ----------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ----------------------
+# Meilisearch data
+# ----------------------
+data.ms/
+
+# ----------------------
+# PostgreSQL data (if mounted locally)
+# ----------------------
+pgdata/
+
+# ----------------------
+# Logs
+# ----------------------
+logs/
+*.log
+
+# ----------------------
+# Environment variables
+# ----------------------
+.env
+.env.*
+
+# ----------------------
+# Build / temp files
+# ----------------------
+dist/
+build/
+tmp/
+temp/
